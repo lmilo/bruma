@@ -254,6 +254,26 @@ onMounted(async () => {
       </div>
     </section>
 
+    <!-- Video demo -->
+    <section class="mx-auto max-w-5xl px-6 pb-20" data-reveal>
+      <h2 class="text-center font-display text-2xl font-semibold" data-reveal-item>Bruma en 35 segundos</h2>
+      <div
+        class="mx-auto mt-8 max-w-4xl overflow-hidden rounded-[24px] border"
+        style="border-color: var(--vidrio-borde)"
+        data-reveal-item
+      >
+        <video
+          class="block w-full"
+          controls
+          preload="metadata"
+          poster="/images/hero-niebla.png"
+          src="/videos/demo.mp4"
+        >
+          Tu navegador no soporta video HTML5.
+        </video>
+      </div>
+    </section>
+
     <!-- Pricing -->
     <section class="mx-auto max-w-6xl px-6 py-20" data-reveal>
       <h2 class="text-center font-display text-2xl font-semibold" data-reveal-item>Precio simple, límites reales</h2>
