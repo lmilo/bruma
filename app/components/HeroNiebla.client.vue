@@ -4,9 +4,15 @@ import * as THREE from 'three'
 const contenedor = ref<HTMLDivElement | null>(null)
 let raf = 0
 
-onMounted(() => {
+onMounted(async () => {
+  // `contenedor.value` puede seguir en null en el primer tick de onMounted
+  // (carrera real observada en esta app, no un caso hipotetico: en dev se
+  // reproducia con el ref del template vacio hasta esperar un nextTick).
+  // El guard de canvas evita inicializar dos veces si el componente se
+  // vuelve a montar sin pasar por onBeforeUnmount entremedio.
+  await nextTick()
   const el = contenedor.value
-  if (!el) return
+  if (!el || el.querySelector('canvas')) return
 
   const prefiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
