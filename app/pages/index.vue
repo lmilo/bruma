@@ -1,14 +1,119 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
 
+// URL pública de referencia. Es un placeholder mientras no haya dominio real
+// comprado — sin ella og:url/canonical/JSON-LD quedarían relativos y Google
+// Rich Results Test los rechaza.
+const SITE_URL = 'https://bruma.example.com'
+
 useSeoMeta({
-  title: 'El equipo, sin niebla',
+  // Sin "Bruma" aqui: el titleTemplate global ('%s · Bruma') ya lo agrega,
+  // repetirlo duplicaba la marca en la pestaña del navegador.
+  title: 'Standups async y decisiones con IA para tu equipo',
   description:
-    'Bruma junta el standup async de tu equipo, lo resume por IA y guarda cada decisión en una bitácora buscable — sin otra reunión.',
+    'Bruma centraliza los standups async de tu equipo, genera un resumen diario por IA y guarda cada decisión en una bitácora buscable. Empieza gratis.',
+  ogType: 'website',
+  ogUrl: SITE_URL,
   ogTitle: 'Bruma — el equipo, sin niebla',
   ogDescription:
     'Standups async, resumen diario por IA y bitácora de decisiones buscable para equipos remotos.',
-  ogImage: '/images/hero-niebla.png'
+  ogImage: `${SITE_URL}/images/hero-niebla.png`,
+  twitterCard: 'summary_large_image',
+  twitterTitle: 'Bruma — el equipo, sin niebla',
+  twitterDescription:
+    'Standups async, resumen diario por IA y bitácora de decisiones buscable para equipos remotos.',
+  twitterImage: `${SITE_URL}/images/hero-niebla.png`,
+  robots: 'index, follow'
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: SITE_URL }],
+  script: [
+    {
+      type: 'application/ld+json',
+      // Organization + SoftwareApplication + FAQPage en un solo grafo.
+      // FAQPage ya no genera rich result en Google (retirado 2026-05-07) para
+      // sitios que no son gobierno/salud, pero sigue siendo señal legítima de
+      // Schema.org para motores de respuesta (ChatGPT, Perplexity, AI
+      // Overviews) — de ahí igual vale la pena.
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Organization',
+            '@id': `${SITE_URL}/#org`,
+            name: 'Bruma',
+            url: SITE_URL,
+            logo: `${SITE_URL}/favicon.svg`,
+            description:
+              'Bruma es un copiloto de decisiones para equipos remotos: standups async, resumen diario por IA y bitácora de decisiones buscable.'
+          },
+          {
+            '@type': 'SoftwareApplication',
+            '@id': `${SITE_URL}/#software`,
+            name: 'Bruma',
+            url: SITE_URL,
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web',
+            description:
+              'Standups asíncronos, resumen diario por IA y bitácora de decisiones buscable para equipos remotos.',
+            offers: [
+              {
+                '@type': 'Offer',
+                name: 'Free',
+                price: '0',
+                priceCurrency: 'USD',
+                description: 'Hasta 3 miembros, standups y resumen por IA, bitácora limitada a 20 resultados sin filtro por tag.'
+              },
+              {
+                '@type': 'Offer',
+                name: 'Pro',
+                price: '8',
+                priceCurrency: 'USD',
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: '8',
+                  priceCurrency: 'USD',
+                  unitText: 'por miembro, por mes'
+                },
+                description: 'Miembros ilimitados, bitácora sin límite y con filtro por tag.'
+              }
+            ]
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${SITE_URL}/#faq`,
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: '¿Qué es un standup async?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Es el registro diario de "qué hice ayer, qué hago hoy, qué me bloquea" que cada persona escribe por su cuenta, sin una llamada en vivo. Bruma lo reduce a tres campos que caben en una frase.'
+                }
+              },
+              {
+                '@type': 'Question',
+                name: '¿Cómo funciona el resumen por IA de Bruma?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Bruma junta los standups del día de todo el equipo y genera un párrafo ejecutivo con los avances, los riesgos o bloqueos, y quién necesita ayuda — sin que nadie tenga que escribirlo a mano.'
+                }
+              },
+              {
+                '@type': 'Question',
+                name: '¿Qué diferencia hay entre el plan Free y el plan Pro?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'El plan Free admite hasta 3 miembros por equipo y limita la bitácora de decisiones a 20 resultados sin filtro por tag. El plan Pro, a $8 por miembro al mes, quita ambos límites.'
+                }
+              }
+            ]
+          }
+        ]
+      })
+    }
+  ]
 })
 
 const problemas = [
