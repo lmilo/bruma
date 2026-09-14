@@ -1,1 +1,104 @@
 @import 'tailwindcss';
+
+/*
+ * Tokens de marca — ver /_branding/TOKENS.md para la razon de cada valor.
+ * Niebla de manana (claro) es la raiz; `.dark` (que @nuxtjs/color-mode aplica
+ * con classSuffix:'') sobreescribe con niebla de noche, no es un invertido.
+ */
+:root {
+  --bg: #eef1f5;
+  --bg-elevado: #f7f9fb;
+  --vidrio: rgba(255, 255, 255, 0.55);
+  --vidrio-borde: rgba(22, 34, 44, 0.1);
+  --tinta: #16222c;
+  --tinta-media: #4c5c68;
+  --tinta-tenue: #8494a1;
+
+  --acento: #d68a2d;
+  --acento-fuerte: #b8721f;
+  --acento-tinta: #2a1a06;
+
+  --exito: #2f9e6a;
+  --peligro: #c23b3b;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.dark {
+  --bg: #0a1016;
+  --bg-elevado: #111a22;
+  --vidrio: rgba(17, 26, 34, 0.55);
+  --vidrio-borde: rgba(238, 243, 247, 0.1);
+  --tinta: #eef3f7;
+  --tinta-media: #9fb0bd;
+  --tinta-tenue: #64737f;
+
+  --acento: #e6a04a;
+  --acento-fuerte: #f0ae60;
+  --acento-tinta: #201404;
+
+  --exito: #45b884;
+  --peligro: #d9635f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevado: var(--bg-elevado);
+  --color-tinta: var(--tinta);
+  --color-tinta-media: var(--tinta-media);
+  --color-tinta-tenue: var(--tinta-tenue);
+  --color-acento: var(--acento);
+  --color-acento-fuerte: var(--acento-fuerte);
+  --color-exito: var(--exito);
+  --color-peligro: var(--peligro);
+
+  --font-display: 'Fraunces', ui-serif, serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--tinta);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* El material central: vidrio en reposo, se afila al interactuar. */
+.panel-niebla {
+  background: var(--vidrio);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 20px;
+  transition:
+    backdrop-filter 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
+}
+.panel-niebla:hover,
+.panel-niebla:focus-within {
+  backdrop-filter: blur(6px) saturate(1.15);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15);
+  border-color: color-mix(in oklab, var(--acento) 35%, var(--vidrio-borde));
+}
+
+/* Cifras y datos: tabular, nunca proporcional (fechas, conteos, tags) */
+.dato {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

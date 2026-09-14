@@ -20,13 +20,25 @@ export default defineNuxtConfig({
     '/dashboard/**': { ssr: true }
   },
 
+  fonts: {
+    families: [
+      // Serif con caracter para titulares: Bruma no suena a "startup de barras".
+      { name: 'Fraunces', provider: 'google', weights: [500, 600] },
+      { name: 'IBM Plex Sans', provider: 'google', weights: [400, 500, 600] },
+      // Fechas, conteos y tags van tabulares: comparte familia con el cuerpo.
+      { name: 'IBM Plex Mono', provider: 'google', weights: [400, 500] }
+    ]
+  },
+
   app: {
     head: {
       htmlAttrs: { lang: 'es' },
       titleTemplate: '%s · Bruma',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'color-scheme', content: 'light dark' }
+        { name: 'color-scheme', content: 'light dark' },
+        { name: 'theme-color', content: '#eef1f5', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0a1016', media: '(prefers-color-scheme: dark)' }
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
     }
