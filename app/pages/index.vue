@@ -6,6 +6,13 @@ definePageMeta({ layout: 'default' })
 // Rich Results Test los rechaza.
 const SITE_URL = 'https://bruma.example.com'
 
+// Bindings dinamicos, no atributos estaticos: el transform de Vue para
+// src/poster de <video> trata un string LITERAL como asset de build y en dev
+// lo resuelve a una URL de modulo virtual rota (@id/__x00__virtual:public...)
+// en vez de servir el archivo tal cual desde public/.
+const videoDemoSrc = '/videos/demo.mp4'
+const videoDemoPoster = '/images/hero-niebla.png'
+
 useSeoMeta({
   // Sin "Bruma" aqui: el titleTemplate global ('%s · Bruma') ya lo agrega,
   // repetirlo duplicaba la marca en la pestaña del navegador.
@@ -171,7 +178,7 @@ onMounted(async () => {
 
         <div class="relative h-72 overflow-hidden rounded-[24px] md:h-[420px] md:overflow-visible md:rounded-none">
           <img
-            src="/images/hero-niebla.png"
+            :src="videoDemoPoster"
             alt=""
             class="absolute inset-0 h-full w-full rounded-[24px] object-cover md:rounded-[28px]"
           />
@@ -266,8 +273,8 @@ onMounted(async () => {
           class="block w-full"
           controls
           preload="metadata"
-          poster="/images/hero-niebla.png"
-          src="/videos/demo.mp4"
+          :poster="videoDemoPoster"
+          :src="videoDemoSrc"
         >
           Tu navegador no soporta video HTML5.
         </video>
