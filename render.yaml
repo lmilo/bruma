@@ -1,0 +1,24 @@
+# Infraestructura declarada, para no reconstruir el servicio a mano si hay que
+# recrearlo. Render lee este archivo al conectar el repositorio.
+#
+# Ojo: aqui NO va la base de datos. La de Render en plan gratuito expira a los
+# 30 dias y despues se borra; la nuestra vive en Neon.
+services:
+  - type: web
+    name: bruma
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    branch: main
+    healthCheckPath: /api/salud
+    envVars:
+      # Cadena de conexion de Neon — incluir ?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      # Minimo 32 caracteres. Cambiarla invalida todas las sesiones abiertas.
+      - key: NUXT_SESSION_PASSWORD
+        generateValue: true
+      # Resumen diario de standups por IA
+      - key: ANTHROPIC_API_KEY
+        sync: false
