@@ -39,3 +39,22 @@ describe('resumirEstandups', () => {
     await expect(resumirEstandups([])).rejects.toThrow('Falta ANTHROPIC_API_KEY')
   })
 })
+
+describe('resumenRespaldo', () => {
+  it('lista avances y bloqueos sin llamar a la IA', async () => {
+    const { resumenRespaldo } = await import('../server/utils/llm')
+    const r = resumenRespaldo([
+      { nombre: 'Ana', ayer: 'a', hoy: 'hace X', bloqueos: 'espera Y' },
+      { nombre: 'Luis', ayer: 'b', hoy: 'hace Z', bloqueos: null }
+    ])
+    expect(r).toContain('Ana: hace X')
+    expect(r).toContain('Ana: espera Y')
+    expect(r).not.toContain('Luis: null')
+    expect(createMock).not.toHaveBeenCalled()
+  })
+
+  it('avisa cuando nadie registro standup', async () => {
+    const { resumenRespaldo } = await import('../server/utils/llm')
+    expect(resumenRespaldo([])).toContain('Nadie registro')
+  })
+})

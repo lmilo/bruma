@@ -112,7 +112,7 @@ async function generarResumen() {
               {{ generandoResumen ? 'Generando…' : 'Generar' }}
             </button>
           </div>
-          <p v-if="resumen" class="mt-3 text-sm text-tinta-media">{{ resumen }}</p>
+          <p v-if="resumen" class="mt-3 whitespace-pre-line text-sm text-tinta-media">{{ resumen }}</p>
           <p v-else-if="errorResumen" class="mt-3 text-sm text-peligro">{{ errorResumen }}</p>
           <p v-else class="mt-3 text-sm text-tinta-tenue">Aún no se ha generado el resumen de hoy.</p>
         </PanelNiebla>

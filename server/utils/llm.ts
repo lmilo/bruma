@@ -10,7 +10,7 @@ function client(): Anthropic {
   if (!apiKey) {
     throw new Error('Falta ANTHROPIC_API_KEY: el resumen por IA no puede generarse')
   }
-  if (!_client) _client = new Anthropic({ apiKey })
+  if (!_client) _client = new Anthropic({ apiKey, timeout: 15_000, maxRetries: 1 })
   return _client
 }
 
@@ -45,7 +45,7 @@ export async function resumirEstandups(entradas: EntradaStandup[]): Promise<stri
   try {
     const respuesta = await anthropic.messages.create({
       model: 'claude-haiku-4-5-20251001',
-      max_tokens: 512,
+      max_tokens: 300,
       system: SISTEMA,
       messages: [{ role: 'user', content: cuerpo || 'Nadie registro standup hoy.' }]
     })
@@ -65,4 +65,21 @@ export async function resumirEstandups(entradas: EntradaStandup[]): Promise<stri
     }
     throw e
   }
+}
+
+/**
+ * Resumen determinista para cuando la IA no responde (caida, tope, llave
+ * invalida): lista lo que cada persona registro, sin inventar nada.
+ */
+export function resumenRespaldo(entradas: EntradaStandup[]): string {
+  if (entradas.length === 0) return 'Nadie registro standup hoy.'
+  const avances = entradas.map((e) => `- ${e.nombre}: ${e.hoy}`).join('\n')
+  const bloqueos = entradas.filter((e) => e.bloqueos).map((e) => `- ${e.nombre}: ${e.bloqueos}`)
+  return [
+    '**Avances**',
+    avances,
+    '**Riesgos y bloqueos**',
+    bloqueos.length ? bloqueos.join('\n') : 'Sin bloqueos reportados.',
+    '_Resumen automatico sin IA: el servicio no estuvo disponible._'
+  ].join('\n')
 }

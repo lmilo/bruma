@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@11.3.0",
   "scripts": {
-    "dev": "nuxt dev --port 3030",
+    "dev": "nuxt dev --port 3242",
     "build": "nuxt build",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
@@ -22,6 +22,7 @@
     "bcryptjs": "^3.0.2",
     "drizzle-orm": "^0.44.7",
     "gsap": "^3.15.0",
+    "h3": "^1.15.11",
     "nuxt": "^4.5.2",
     "nuxt-auth-utils": "^0.5.27",
     "postgres": "^3.4.7",

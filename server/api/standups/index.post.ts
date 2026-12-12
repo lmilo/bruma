@@ -4,9 +4,9 @@ import { useDb } from '../../db/client'
 import { standups } from '../../db/schema'
 
 const esquema = z.object({
-  ayer: z.string().min(1),
-  hoy: z.string().min(1),
-  bloqueos: z.string().nullable().optional()
+  ayer: z.string().min(1).max(500),
+  hoy: z.string().min(1).max(500),
+  bloqueos: z.string().max(500).nullable().optional()
 })
 
 export default defineEventHandler(async (event) => {

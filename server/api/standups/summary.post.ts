@@ -1,6 +1,7 @@
 import { and, eq } from 'drizzle-orm'
 import { requireActor } from '../../utils/guards'
-import { resumirEstandups } from '../../utils/llm'
+import { aplicarLimite } from '../../utils/limite'
+import { resumenRespaldo, resumirEstandups } from '../../utils/llm'
 import { useDb } from '../../db/client'
 import { standupSummaries, standups, users } from '../../db/schema'
 
@@ -22,7 +23,18 @@ export default defineEventHandler(async (event) => {
     .innerJoin(users, eq(standups.userId, users.id))
     .where(and(eq(standups.teamId, actor.teamId), eq(standups.fecha, hoy)))
 
-  const resumen = await resumirEstandups(entradas)
+  // Solo cuenta lo que llega a la IA: el resumen cacheado de arriba es gratis.
+  // Ritmo por IP y tope global diario (basta para una instancia; con varias,
+  // moverlo a Redis).
+  aplicarLimite(event, { ventanaMs: 10 * 60_000, maxPorIp: 5, maxGlobalDia: 300 })
+
+  let resumen: string
+  try {
+    resumen = await resumirEstandups(entradas)
+  } catch {
+    // Respaldo sin IA; no se guarda para que el siguiente intento vuelva a probar.
+    return { teamId: actor.teamId, fecha: hoy, resumen: resumenRespaldo(entradas), respaldo: true }
+  }
 
   const [guardado] = await db
     .insert(standupSummaries)
