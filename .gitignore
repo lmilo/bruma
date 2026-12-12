@@ -11,3 +11,7 @@ dist
 
 # Runbook local de la skill napkin, no compartir
 .claude/napkin.md
+
+# Video demo (11 MB): se genera desde video/ (Remotion) y no se versiona
+public/videos/demo.mp4
+.playwright-mcp/
