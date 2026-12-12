@@ -60,7 +60,6 @@ El límite vive en memoria: vale para una instancia; con varias habría que move
 
 - Verificado: typecheck, build, 13 tests, login, standup, resumen (con respaldo, sin llave), decisiones, equipo, métricas y vista móvil de 390 px, sin errores de consola.
 - Sin verificar: una llamada real a Claude (no había llave).
-- El video demo de la landing (`public/videos/demo.mp4`, 11 MB) no está en el repo: se genera desde `video/` con Remotion.
 - Sin demo desplegada ni suite e2e.
 
 ## Licencia

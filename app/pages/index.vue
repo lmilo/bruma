@@ -6,11 +6,6 @@ definePageMeta({ layout: 'default' })
 // Rich Results Test los rechaza.
 const SITE_URL = 'https://bruma.example.com'
 
-// Bindings dinamicos, no atributos estaticos: el transform de Vue para
-// src/poster de <video> trata un string LITERAL como asset de build y en dev
-// lo resuelve a una URL de modulo virtual rota (@id/__x00__virtual:public...)
-// en vez de servir el archivo tal cual desde public/.
-const videoDemoSrc = '/videos/demo.mp4'
 const videoDemoPoster = '/images/hero-niebla.png'
 
 useSeoMeta({
@@ -258,26 +253,6 @@ onMounted(async () => {
             Mongo nos habría obligado a simularlas en la aplicación.
           </p>
         </PanelNiebla>
-      </div>
-    </section>
-
-    <!-- Video demo -->
-    <section class="mx-auto max-w-5xl px-6 pb-20" data-reveal>
-      <h2 class="text-center font-display text-2xl font-semibold" data-reveal-item>Bruma en 35 segundos</h2>
-      <div
-        class="mx-auto mt-8 max-w-4xl overflow-hidden rounded-[24px] border"
-        style="border-color: var(--vidrio-borde)"
-        data-reveal-item
-      >
-        <video
-          class="block w-full"
-          controls
-          preload="metadata"
-          :poster="videoDemoPoster"
-          :src="videoDemoSrc"
-        >
-          Tu navegador no soporta video HTML5.
-        </video>
       </div>
     </section>
 
