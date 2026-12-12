@@ -1,0 +1,2 @@
+# Placeholder de .env.example, no es un secreto.
+.env.example:generic-api-key:7
