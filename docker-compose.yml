@@ -9,9 +9,9 @@ services:
       POSTGRES_PASSWORD: bruma
       POSTGRES_DB: bruma
     ports:
-      # 5441 y no 5432: en esta maquina ya hay Postgres de otros proyectos en
+      # 5453 y no 5432: en esta maquina ya hay Postgres de otros proyectos en
       # 5433, 5435, 5436, 5437, 5438 y 5440.
-      - '5441:5432'
+      - '5453:5432'
     volumes:
       - datos:/var/lib/postgresql/data
     healthcheck:
